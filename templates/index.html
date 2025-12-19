@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>Memo List</title>
+</head>
+<body>
+  <h1>메모 목록</h1>
+  <p><a href="/new">새 메모 추가</a></p>
+
+  <ul>
+    {% for memo in memos %}
+      <li>
+        <a href="/memo/{{ memo.id }}">{{ memo.title }}</a>
+        <small>(수정: {{ memo.updated_at }})</small>
+        <a href="/delete/{{ memo.id }}" onclick="return confirm('메모를 삭제하시겠습니까?');">[삭제]</a>
+      </li>
+    {% else %}
+      <li>메모가 없습니다.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>메모 편집</title>
+</head>
+<body>
+  <h1>메모 편집</h1>
+
+  <form method="post">
+    <p>
+      제목<br>
+      <input name="title" value="{{ memo.title }}" style="width: 480px;">
+    </p>
+
+    <p>
+      내용<br>
+      <textarea name="content" rows="18" cols="80">{{ memo.content }}</textarea>
+    </p>
+
+    <button type="submit">저장</button>
+    <a href="/">목록</a>
+  </form>
+</body>
+</html>
